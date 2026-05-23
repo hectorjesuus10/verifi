@@ -61,12 +61,16 @@ function Hero() {
           </p>
         </div>
         <div className="flex-1 w-full">
-          <div
-            style={{ backgroundColor: "#1E3A5F", border: "1px solid #2D5080" }}
-            className="rounded-xl p-4 shadow-2xl"
-          >
-            <DiffPreview />
-          </div>
+          <video
+            src="/hero.mp4"
+            poster="/hero-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            style={{ borderRadius: 16, border: "1px solid #2D5080", width: "100%" }}
+            className="shadow-2xl"
+          />
         </div>
       </div>
     </section>
