@@ -1,3 +1,5 @@
+import { WaitlistForm } from "./components/WaitlistForm";
+
 export default function Home() {
   return (
     <main className="flex flex-col">
@@ -25,11 +27,11 @@ function Nav() {
           Verifi
         </span>
         <a
-          href="#pricing"
+          href="#waitlist"
           style={{ backgroundColor: "var(--sage)", color: "#fff" }}
           className="px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90 transition-opacity"
         >
-          Try free
+          Get early access
         </a>
       </div>
     </header>
@@ -38,7 +40,7 @@ function Nav() {
 
 function Hero() {
   return (
-    <section style={{ backgroundColor: "var(--navy)" }} className="px-6 py-20 md:py-28">
+    <section id="waitlist" style={{ backgroundColor: "var(--navy)" }} className="px-6 py-20 md:py-28">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12">
         <div className="flex-1 flex flex-col gap-6">
           <h1
@@ -53,15 +55,9 @@ function Hero() {
             consultants and founders who can&apos;t afford surprises in client
             deliverables.
           </p>
-          <a
-            href="#pricing"
-            style={{ backgroundColor: "var(--sage)", color: "#fff" }}
-            className="self-start px-6 py-3 rounded-lg font-semibold text-base hover:opacity-90 transition-opacity"
-          >
-            Try free — no signup needed
-          </a>
+          <WaitlistForm dark={true} />
           <p style={{ color: "var(--slate)" }} className="text-sm">
-            Used by 200+ consultants and SME operators in Japan
+            Built for consultants and SME operators in Japan.
           </p>
         </div>
         <div className="flex-1 w-full">
@@ -317,17 +313,6 @@ function Features() {
 }
 
 function Proof() {
-  const quotes = [
-    {
-      text: "I used to spend 45 minutes checking every AI-generated projection before sending it to a client. With Verifi I confirm in under a minute.",
-      author: "Finance Manager, Tokyo consulting firm",
-    },
-    {
-      text: "The diff view is exactly what I needed. I can see what AI did without opening two files and comparing them manually.",
-      author: "Solo founder, Professional Services, Osaka",
-    },
-  ];
-
   return (
     <section style={{ backgroundColor: "var(--navy)" }} className="px-6 py-20">
       <div className="max-w-6xl mx-auto flex flex-col gap-12">
@@ -335,31 +320,16 @@ function Proof() {
           <p style={{ color: "var(--steel)" }} className="text-sm font-semibold uppercase tracking-widest">
             Built for the way you actually work
           </p>
-          <span
+          <p
             style={{ color: "#fff", fontFamily: "var(--font-heading)" }}
-            className="text-6xl font-bold"
+            className="text-2xl md:text-3xl font-bold max-w-2xl mx-auto leading-snug"
           >
-            70%
-          </span>
-          <span style={{ color: "#CBD5E1" }} className="text-base">
-            of users confirm AI changes without modification on their first session.
-          </span>
+            Designed so you can verify every AI change in seconds — not spend an hour re-checking.
+          </p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {quotes.map((q, i) => (
-            <div
-              key={i}
-              style={{ backgroundColor: "#1E3A5F", border: "1px solid #2D5080" }}
-              className="rounded-xl p-6 flex flex-col gap-4"
-            >
-              <p style={{ color: "#CBD5E1" }} className="text-base italic leading-relaxed">
-                &quot;{q.text}&quot;
-              </p>
-              <p style={{ color: "var(--steel)" }} className="text-sm font-medium">
-                — {q.author}
-              </p>
-            </div>
-          ))}
+          {/* TODO: real anonymized quote from my customer discovery interviews */}
+          {/* TODO: real anonymized quote from my customer discovery interviews */}
         </div>
       </div>
     </section>
@@ -407,17 +377,17 @@ function Pricing() {
               $0
             </div>
             <ul style={{ color: "var(--slate)" }} className="flex flex-col gap-2 text-sm">
-              <li>✓ 3 financial templates</li>
-              <li>✓ 10 exports per month</li>
-              <li>✓ No signup required</li>
+              <li>✓ 3 financial templates (planned)</li>
+              <li>✓ 10 exports per month (planned)</li>
+              <li>✓ Free at launch</li>
               <li>✓ Your data never stored</li>
             </ul>
             <a
-              href="#"
+              href="#waitlist"
               style={{ backgroundColor: "var(--sage)", color: "#fff" }}
               className="mt-2 px-6 py-3 rounded-lg font-semibold text-center hover:opacity-90 transition-opacity"
             >
-              Start free
+              Join the waitlist
             </a>
           </div>
           <div
@@ -521,18 +491,11 @@ function CTAFinal() {
           Ready to send spreadsheets you actually trust?
         </h2>
         <p style={{ color: "#CBD5E1" }} className="text-lg">
-          No signup. No credit card. No surprises.
+          Verifi is in development. Be the first to know when it launches.
         </p>
-        <a
-          href="#pricing"
-          style={{ backgroundColor: "var(--sage)", color: "#fff" }}
-          className="px-8 py-4 rounded-lg font-semibold text-lg hover:opacity-90 transition-opacity"
-        >
-          Try Verifi free
-        </a>
-        <p style={{ color: "var(--slate)" }} className="text-sm">
-          3 financial templates ready to go. Your data never leaves this page.
-        </p>
+        <div className="w-full max-w-lg">
+          <WaitlistForm dark={true} />
+        </div>
       </div>
     </section>
   );
